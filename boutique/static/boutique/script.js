@@ -1,14 +1,44 @@
 const menuToggle = document.getElementById("menuToggle");
 const menu = document.getElementById("menu");
 
-menuToggle.addEventListener("click", function () {
-    menu.classList.toggle("ouvert");
+if (menuToggle && menu) {
+    menuToggle.addEventListener("click", function () {
+        menu.classList.toggle("ouvert");
+    });
+
+    const liens = menu.querySelectorAll("a");
+
+    liens.forEach(function (lien) {
+        lien.addEventListener("click", function () {
+            menu.classList.remove("ouvert");
+        });
+    });
+}
+
+const elementsAAnimer = document.querySelectorAll(
+    ".titre-section, .filtres, .carte, .a-propos > div, .contact"
+);
+
+elementsAAnimer.forEach(function (element) {
+    element.classList.add("reveal");
 });
 
-const liens = menu.querySelectorAll("a");
+const observerOptions = {
+    threshold: 0.12,
+};
 
-liens.forEach(function (lien) {
-    lien.addEventListener("click", function () {
-        menu.classList.remove("ouvert");
-    });
+const observer = new IntersectionObserver(
+    function (elements) {
+        elements.forEach(function (element) {
+            if (element.isIntersecting) {
+                element.target.classList.add("visible");
+                observer.unobserve(element.target);
+            }
+        });
+    },
+    observerOptions
+);
+
+elementsAAnimer.forEach(function (element) {
+    observer.observe(element);
 });

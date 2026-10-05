@@ -4,12 +4,18 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+
     <meta
         name="viewport"
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>Atelier Élégance</title>
+    <title>Atelier Élégance — Couture sur mesure</title>
+
+    <meta
+        name="description"
+        content="Atelier Élégance crée des vêtements africains uniques et sur mesure."
+    >
 
     <link
         rel="stylesheet"
@@ -23,15 +29,31 @@
         Atelier Élégance
     </a>
 
-    <button class="menu-toggle" id="menuToggle">
+    <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Ouvrir le menu"
+    >
         ☰
     </button>
 
     <nav id="menu">
-        <a href="{% url 'accueil' %}">Accueil</a>
-        <a href="#creations">Créations</a>
-        <a href="#a-propos">À propos</a>
-        <a href="#contact">Contact</a>
+        <a href="{% url 'accueil' %}">
+            Accueil
+        </a>
+
+        <a href="#creations">
+            Collections
+        </a>
+
+        <a href="#atelier">
+            L'atelier
+        </a>
+
+        <a href="{% url 'contact' %}">
+            Contact
+        </a>
     </nav>
 </header>
 
@@ -45,31 +67,39 @@
 
 <section class="hero">
     <div class="hero-contenu">
-        <p class="sur-titre">L'art de la couture</p>
+        <p class="sur-titre">
+            Couture africaine contemporaine
+        </p>
 
         <h1>
-            Des vêtements uniques,
-            créés pour vous
+            L'élégance,
+            dessinée pour vous.
         </h1>
 
         <p>
-            Découvrez des créations élégantes et originales,
-            confectionnées avec passion dans notre atelier.
+            Des créations singulières, pensées avec précision
+            et réalisées sur mesure dans notre atelier.
         </p>
 
         <a href="#creations" class="bouton">
-            Découvrir nos créations
+            Découvrir la collection
         </a>
     </div>
 </section>
 
 <section id="creations" class="section">
     <div class="titre-section">
-        <p class="sur-titre">Notre collection</p>
-        <h2>Nos créations</h2>
+        <p class="sur-titre">
+            Sélection de l'atelier
+        </p>
+
+        <h2>
+            Nos créations
+        </h2>
+
         <p>
-            Choisissez votre modèle préféré et envoyez-nous
-            votre demande de commande.
+            Chaque pièce révèle un équilibre entre héritage,
+            élégance contemporaine et finitions soignées.
         </p>
     </div>
 
@@ -77,12 +107,14 @@
         <input
             type="text"
             name="recherche"
-            placeholder="Rechercher une création..."
+            placeholder="Rechercher une création"
             value="{{ recherche }}"
         >
 
         <select name="categorie">
-            <option value="">Toutes les catégories</option>
+            <option value="">
+                Toutes les catégories
+            </option>
 
             {% for code, nom in categories %}
                 <option
@@ -120,10 +152,12 @@
                 </div>
 
                 <div class="contenu">
-                    <h3>{{ creation.nom }}</h3>
+                    <h3>
+                        {{ creation.nom }}
+                    </h3>
 
                     <p>
-                        {{ creation.description|truncatewords:20 }}
+                        {{ creation.description|truncatewords:16 }}
                     </p>
 
                     <strong>
@@ -132,21 +166,22 @@
 
                     <div class="actions">
                         <a
-                            class="bouton bouton-details"
                             href="{% url 'detail_creation' creation.id %}"
+                            class="bouton bouton-details"
                         >
-                            Détails
+                            Voir la pièce
                         </a>
 
                         <a
-                            class="bouton"
                             href="{% url 'commander' creation.id %}"
+                            class="bouton"
                         >
                             Commander
                         </a>
                     </div>
                 </div>
             </article>
+
         {% empty %}
             <div class="aucun-resultat">
                 <p>
@@ -164,72 +199,100 @@
     </div>
 </section>
 
-<section id="a-propos" class="a-propos">
+<section id="atelier" class="a-propos">
     <div>
-        <p class="sur-titre">Notre savoir-faire</p>
+        <p class="sur-titre">
+            Notre signature
+        </p>
 
-        <h2>La couture avec passion</h2>
+        <h2>
+            L'art du sur mesure,
+            avec intention.
+        </h2>
 
         <p>
-            Chaque vêtement est imaginé et réalisé avec attention.
-            Nous accordons une grande importance à la qualité,
-            aux finitions et aux souhaits de chaque client.
+            Atelier Élégance imagine des vêtements qui accompagnent
+            votre présence, votre histoire et votre style.
         </p>
 
         <p>
-            Pour une création personnalisée, contactez directement
-            notre atelier.
+            Nous travaillons chaque création avec exigence :
+            choix des matières, coupe, silhouette et finitions.
         </p>
+
+        <a href="{% url 'contact' %}" class="bouton bouton-details">
+            Parler de votre projet
+        </a>
     </div>
 
     <div class="valeurs">
         <div>
-            <span>✂</span>
-            <h3>Créations uniques</h3>
-            <p>Des modèles pensés avec originalité.</p>
+            <span>01</span>
+
+            <h3>
+                Une pièce singulière
+            </h3>
+
+            <p>
+                Des créations pensées pour ne ressembler à aucune autre.
+            </p>
         </div>
 
         <div>
-            <span>★</span>
-            <h3>Finitions soignées</h3>
-            <p>Un travail réalisé avec précision.</p>
+            <span>02</span>
+
+            <h3>
+                Une coupe précise
+            </h3>
+
+            <p>
+                Une attention particulière aux proportions et au confort.
+            </p>
         </div>
 
         <div>
-            <span>♥</span>
-            <h3>À votre écoute</h3>
-            <p>Vos envies sont au centre de notre travail.</p>
+            <span>03</span>
+
+            <h3>
+                Votre vision
+            </h3>
+
+            <p>
+                Un échange direct pour transformer votre idée en création.
+            </p>
         </div>
     </div>
 </section>
 
-<section id="contact" class="contact">
-    <p class="sur-titre">Nous contacter</p>
-
-    <h2>Parlons de votre prochaine création</h2>
-
-    <p>
-        Téléphone :
-        <a href="tel:+2290193903638">
-            +229 01 93 90 36 38
-        </a>
+<section class="contact">
+    <p class="sur-titre">
+        Création personnalisée
     </p>
 
-    <p>
-        WhatsApp :
-        <a href="https://wa.me/+2290193903638">
-            Nous écrire sur WhatsApp
-        </a>
-    </p>
+    <h2>
+        Une tenue imaginée<br>
+        exclusivement pour vous.
+    </h2>
 
     <p>
-        Adresse : Cotonou, Bénin
+        Parlez-nous de votre occasion, de vos envies et de votre style.
     </p>
+
+    <br>
+
+    <a href="{% url 'contact' %}" class="bouton">
+        Contacter l'atelier
+    </a>
 </section>
 
 <footer>
-    <p>© 2026 Atelier Élégance</p>
-    <p>Créé avec passion à Cotonou</p>
+    <p>
+        © 2026 Atelier Élégance
+    </p>
+
+    <p>
+        Couture sur mesure · Cotonou, Bénin
+    </p>
 </footer>
 
 <script src="{% static 'boutique/script.js' %}"></script>
