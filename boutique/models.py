@@ -68,4 +68,48 @@ class MessageContact(models.Model):
 
     def __str__(self):
         return f"{self.nom} - {self.sujet}"
-    
+
+class Commande(models.Model):
+    creation = models.ForeignKey(
+        Creation,
+        on_delete=models.CASCADE
+    )
+
+    nom_client = models.CharField(
+        max_length=120
+    )
+
+    email = models.EmailField()
+
+    telephone = models.CharField(
+        max_length=30
+    )
+
+    couleur = models.CharField(
+        max_length=100,
+        blank=True
+    )
+
+    taille = models.CharField(
+        max_length=50,
+        blank=True
+    )
+
+    mesures = models.TextField(
+        blank=True
+    )
+
+    message = models.TextField(
+        blank=True
+    )
+
+    traitee = models.BooleanField(
+        default=False
+    )
+
+    date_commande = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    def __str__(self):
+        return f"{self.nom_client} - {self.creation.nom}"
