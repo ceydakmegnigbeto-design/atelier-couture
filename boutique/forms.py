@@ -7,6 +7,7 @@ class CommandeForm(forms.ModelForm):
         model = Commande
 
         fields = [
+            "creation",
             'nom_client',
             'telephone',
             'email',
